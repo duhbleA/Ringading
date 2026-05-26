@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Ringading</string>
+    <string name="explanation">Rings your phone when a connected WearOS device sends a message</string>
+</resources>
