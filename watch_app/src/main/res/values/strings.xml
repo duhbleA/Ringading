@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Ringading</string>
+    <string name="ring_phone_label">Ring Connected Devices</string>
+    <string name="ring_label">Ring</string>
+    <string name="ringing_label">Ringing %1$s</string>
+    <string name="stop_ringing_on_label">Stop ringing %1$s</string>
+    <string name="no_devices_label">No devices were connected to the watch</string>
+    <string name="stop_label">Stop</string>
+</resources>

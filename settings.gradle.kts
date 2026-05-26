@@ -23,6 +23,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Ringading"
-include(":app")
-include(":ringading")
+include(":phone_app")
+include(":watch_app")
 include(":common")

@@ -14,3 +14,17 @@
 .cxx
 local.properties
 ./.idea
+/.idea/.gitignore
+/app/.gitignore
+/common/.gitignore
+/ringading/.gitignore
+/.idea/AndroidProjectSystem.xml
+/.idea/compiler.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/gradle.xml
+/.idea/kotlinc.xml
+/ringading/lint.xml
+/.idea/misc.xml
+/.idea/inspectionProfiles/Project_Default.xml
+/.idea/runConfigurations.xml
+/.idea/vcs.xml

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Ringading</string>
+    <string name="explanation">Rings your phone when a connected WearOS device sends a message</string>
+    <string name="ring_from_watch_channel_label">Ring from Watch</string>
+    <string name="notification_title">Find my phone</string>
+    <string name="notification_content">Your watch is ringing your phone</string>
+    <string name="stop_label">Stop</string>
+    <string name="stop_ringer_label">Stop Ringer</string>
+</resources>
