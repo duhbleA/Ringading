@@ -1,6 +1,6 @@
 package me.duhblea.ringading.presentation
 
-import android.app.Activity
+import android.content.Context
 import android.util.Log
 import android.widget.Toast
 import com.google.android.gms.wearable.Wearable
@@ -15,20 +15,20 @@ import me.duhblea.ringading.R
 /**
  * View model containing action processing driven from the user experience.
  *
- * @param activity The activity displaying the content this view model controls/provides control
+ * @param context The lifecycle object displaying the content this view model controls/provides control
  * for.
  */
-internal class ViewModel(private val activity: Activity?) {
+internal class ViewModel(private val context: Context) {
     /**
      * Instance of the node client which enumerates devices the wearable is connected to.
      */
-    private val nodeClient by lazy { activity?.let { Wearable.getNodeClient(activity) } }
+    private val nodeClient by lazy { Wearable.getNodeClient(context) }
 
     /**
      * Instance of the messaging client, which can send messages back and forth from a companion
      * app to the wearable, and vice versa.
      */
-    private val messageClient by lazy { activity?.let { getMessageClient(activity) } }
+    private val messageClient by lazy { getMessageClient(context) }
 
     private val scope = CoroutineScope(Dispatchers.IO + CoroutineExceptionHandler { _, throwable ->
         Log.e(
@@ -47,6 +47,7 @@ internal class ViewModel(private val activity: Activity?) {
 
     /**
      * Attempts to send a message to the companion app on a paired phone to stop ringing it.
+     *
      */
     internal fun sendStopRingingMessage() {
         sendMessage(false)
@@ -55,34 +56,33 @@ internal class ViewModel(private val activity: Activity?) {
     private fun sendMessage(shouldRing: Boolean) {
         scope.launch {
             // Find all connected devices (nodes)
-            nodeClient?.connectedNodes?.addOnCompleteListener { nonNullActivity ->
-                val result = nonNullActivity.result
+            nodeClient.connectedNodes.addOnCompleteListener { connectedNodes ->
+                val result = connectedNodes.result
                 // If no devices are connected, alert the user.
-                if (activity != null && result.isEmpty()) {
+                if (result.isEmpty()) {
                     Toast.makeText(
-                        activity,
-                        activity.getString(R.string.no_devices_label),
+                        context,
+                        context.getString(R.string.no_devices_label),
                         Toast.LENGTH_LONG
                     ).show()
                 }
 
                 // If devices are found, iterate over, send a message to the paired device to
                 // ring itself, and show the toast to the user.
-                nonNullActivity.result.forEach { node ->
-                    messageClient?.sendMessage(
+                connectedNodes.result.forEach { node ->
+                    messageClient.sendMessage(
                         node.id, RING_MESSAGE_ID,
                         shouldRing.toString().toByteArray()
                     )
-                    activity?.let {
-                        Toast.makeText(
-                            it,
-                            it.getString(
-                                if (shouldRing) R.string.ringing_label else R.string.stop_ringing_on_label,
-                                node.displayName
-                            ),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
+
+                    Toast.makeText(
+                        context,
+                        context.getString(
+                            if (shouldRing) R.string.ringing_label else R.string.stop_ringing_on_label,
+                            node.displayName
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }

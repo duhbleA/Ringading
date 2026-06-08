@@ -2,11 +2,12 @@ package me.duhblea.ringading.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
@@ -31,19 +32,19 @@ class MainWearOSActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ActivityDisplay()
+            val viewModel = remember { ViewModel(this) }
+            ActivityDisplay(viewModel)
         }
 
     }
 }
 
 @Composable
-private fun ActivityDisplay() {
+private fun ActivityDisplay(viewModel: ViewModel) {
     RingadingTheme {
         AppScaffold {
             val listState = rememberTransformingLazyColumnState()
             val transformationSpec = rememberTransformationSpec()
-            val viewModel = ViewModel(LocalActivity.current)
             ScreenScaffold(
                 scrollState = listState,
             ) { contentPadding ->
@@ -96,5 +97,5 @@ private fun ActivityDisplay() {
 @WearPreviewFontScales
 @Composable
 private fun DefaultPreview() {
-    ActivityDisplay()
+    ActivityDisplay(ViewModel(LocalContext.current))
 }
